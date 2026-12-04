@@ -30,8 +30,8 @@ BLUR_KROTA = 30
 OPAQUE_OBSTRUCTION = 1
 OPACITY = 0.7 # not used
 
-SOIL_DARK = np.array([30,48,70],dtype=np.uint8) # wet soil
-SOIL_LIGHT = np.array([85,118,150],dtype=np.uint8) # wet soil
+SOIL_DARK = np.array([30,48,70],dtype=np.uint8) # wet soil BRG
+SOIL_LIGHT = np.array([85,118,150],dtype=np.uint8) # wet soil BRG
 SOIL_GAIN=4
 MAX_ALPHA_SOIL = 0.99
 
@@ -254,8 +254,8 @@ class SoiledLens(OcclusionBase):
         self._msk_2 = cv2.imread(MODULE_DIR+'/masks/mskg.png')[:,:,0] # example
 
         # scalers  tune as appropriate for occ 0.1 0.2 0.3
-        self.patch_scaler=0.0+(1.1*self._occ_factor) # 0.5 0.7 0.9
-        self.opacity=0.5+self._occ_factor# 0.4 0.5 0.6
+        self.patch_scaler=0.0+(1.1*self._occ_factor) # 0.1,0.2 0.3
+        self.opacity=0.5+self._occ_factor# 0.6  0.7  0.8
 
     
 
