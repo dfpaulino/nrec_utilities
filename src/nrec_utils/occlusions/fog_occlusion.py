@@ -197,8 +197,8 @@ def adjust_brightness_bisection(image:np.ndarray,factor:float,interations:int=10
 class Fog(OcclusionBase):
 
     OCCLUSION_NAME='fogEffect'
-    BETA_BASE=0.03
-    MAX_VISIBILITY_Z = 50 # meters
+    BETA_BASE=0.01
+    MAX_VISIBILITY_Z = 100 # meters
     # to avoid 0% transmission, we cap to min of X%
     MIN_TRANSMISSION=0.05
 
