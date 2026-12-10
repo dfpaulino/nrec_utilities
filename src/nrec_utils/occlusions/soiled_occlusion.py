@@ -254,7 +254,7 @@ class SoiledLens(OcclusionBase):
         self._msk_2 = cv2.imread(MODULE_DIR+'/masks/mskg.png')[:,:,0] # example
 
         # scalers  tune as appropriate for occ 0.1 0.2 0.3
-        self.patch_scaler=0.0+(1.1*self._occ_factor) # 0.1,0.2 0.3
+        self.patch_scaler=0.05+(1.0*self._occ_factor) # 0.1,0.2 0.3
         self.opacity=0.5+self._occ_factor# 0.6  0.7  0.8
 
     
@@ -364,5 +364,7 @@ class SoiledLens(OcclusionBase):
         #obs_dst_img[:,:,0] = np.uint8(np.clip(obs_canvas_output+np.int32(image[:,:,0]),0,BIT_DEPTH))
         #obs_dst_img[:,:,1] = np.uint8(np.clip(obs_canvas_output+np.int32(image[:,:,1]),0,BIT_DEPTH))
         #obs_dst_img[:,:,2] = np.uint8(np.clip(obs_canvas_output+np.int32(image[:,:,2]),0,BIT_DEPTH))
+        #covered_area =np.sum(-obs_canvas>0)/(alpha.shape[0]*alpha.shape[1])
+        #print (f'covered area for occ_factor {self._occ_factor} = {covered_area}')
 
         return np.uint8(np.clip(obs_dst_img,0,BIT_DEPTH))

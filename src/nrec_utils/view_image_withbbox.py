@@ -49,38 +49,48 @@ def cli():
     SPLIT = args.split
     occ_prefix=args.prefix
 
+    # append images for imshow
+    images = []
     orig_image_path = BASE_DIR+ORIG_DIR+'/images/'+SPLIT+'/'+IMAGE
-    
-    occ_image_path = BASE_DIR+OCC_DIR+'/images/'+SPLIT+'/'+occ_prefix+IMAGE
-    stem = Path(orig_image_path).stem
-    label_path = BASE_DIR+ORIG_DIR+'/labels/'+SPLIT+'/'+stem+'.txt'
-
     image1 = cv2.imread(orig_image_path, cv2.IMREAD_COLOR)
     # converting BGR to RGB
     image1 = cv2.cvtColor(image1, cv2.COLOR_BGR2RGB)
 
-    image2 = cv2.imread(occ_image_path, cv2.IMREAD_COLOR)
-    # converting BGR to RGB
-    image2 = cv2.cvtColor(image2, cv2.COLOR_BGR2RGB)
+    # appent original reference to list
+    images.append(image1)
 
-    H,W = image1.shape[0],image1.shape[1]
+    for i in range(1,4):
+        print(f'range {i}')
+        occ_image_path = BASE_DIR+OCC_DIR+str(i)+'/images/'+SPLIT+'/'+occ_prefix+IMAGE
+        stem = Path(orig_image_path).stem
+        #use the occluded label to do visual comparison
+        label_path = BASE_DIR+OCC_DIR+str(i)+'/labels/'+SPLIT+'/'+occ_prefix+stem+'.txt'
 
-    bboxs = read_annotation(label_path)
-    for bbox in bboxs:
-        # x_c,y_c,w,h]
-        x0,x1 = int(bbox[0]*W-bbox[2]*W/2),int(bbox[0]*W+bbox[2]*W/2)
-        y0,y1 = int(bbox[1]*H-bbox[3]*H/2),int(bbox[1]*H+bbox[3]*H/2)
-        cv2.rectangle(image2, (x0, y0), (x1, y1), (0, 255, 0), 1)
-        cv2.rectangle(image1, (x0, y0), (x1, y1), (0, 255, 0), 1)
+        
+        image2 = cv2.imread(occ_image_path, cv2.IMREAD_COLOR)
+        # converting BGR to RGB
+        image2 = cv2.cvtColor(image2, cv2.COLOR_BGR2RGB)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 8))
-    ax1.imshow(image1)
-    ax1.set_title('original')
-    ax1.axis('off')
-    ax2.imshow(image2)
-    ax2.set_title('occluded')
-    ax2.axis('off')
-    plt.tight_layout()
+        H,W = image1.shape[0],image1.shape[1]
+
+        bboxs = read_annotation(label_path)
+        for bbox in bboxs:
+            # x_c,y_c,w,h]
+            x0,x1 = int(bbox[0]*W-bbox[2]*W/2),int(bbox[0]*W+bbox[2]*W/2)
+            y0,y1 = int(bbox[1]*H-bbox[3]*H/2),int(bbox[1]*H+bbox[3]*H/2)
+            cv2.rectangle(image2, (x0, y0), (x1, y1), (0, 255, 0), 1)
+            cv2.rectangle(image1, (x0, y0), (x1, y1), (0, 255, 0), 1)
+        # append occluded image ref to list
+        images.append(image2)
+
+    
+    fig, axs = plt.subplots(1, 4, figsize=(16, 8))
+    for i,image in enumerate(images):
+        axs[i].imshow(image)
+        axs[i].set_title(f'occluded {i}')
+        axs[i].axis('off')
+        plt.tight_layout()
+
     plt.show()
 
 
