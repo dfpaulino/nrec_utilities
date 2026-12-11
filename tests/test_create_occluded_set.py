@@ -8,7 +8,7 @@ from nrec_utils.create_occluded_set import cli, create_occ_set
 from nrec_utils.occlusions import MOTION_VIBRATION_OCCLUSION_NAME
 from nrec_utils.yolo_dataset import SPLITS, YoloLayoutError
 
-H, W = 16, 16
+H, W = 480, 720
 PER_SPLIT = 10
 PREFIX = MOTION_VIBRATION_OCCLUSION_NAME
 

@@ -5,6 +5,7 @@ from nrec_utils.occlusions.fog_occlusion import Fog
 #from nrec_utils.occlusions import fog_occlusion
 from nrec_utils.occlusions.smoke_occlusion import Smoke
 from nrec_utils.occlusions.soiled_occlusion import SoiledLens
+from nrec_utils.occlusions.waterdrop_occlusion import WaterDrop
 
 
 # The canonical name of an occlusion is what its instances report from
@@ -16,7 +17,7 @@ OCCLUSION_REGISTRY = {
     MOTION_VIBRATION_OCCLUSION_NAME: MotionVibration,
 }
 
-OCCLUSION_REGISTRY_LIST = [MotionVibration,Fog,Smoke,SoiledLens]
+OCCLUSION_REGISTRY_LIST = [MotionVibration,Fog,Smoke,SoiledLens,WaterDrop]
 
 def available_occlusions() -> list:
     """The canonical names of every registered occlusion, sorted."""
@@ -56,7 +57,8 @@ __all__ = [
     "MotionVibration",
     "Fog",
     "Smoke",
-    "SoiledLens"
+    "SoiledLens",
+    "WaterDrop"
     "MOTION_VIBRATION_OCCLUSION_NAME",
     "OCCLUSION_REGISTRY",
     "OCCLUSION_REGISTRY_LIST"
